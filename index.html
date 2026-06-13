@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Cards Studio - Premium 3D Design Portfolio</title>
+    <style>
+        /* 📱 CLEAN ARCHITECTURE RESET & 3D SPACE PREPARATION */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        body {
+            background-color: #0b111e; /* Deep space background for 3D depth pop */
+            color: #f1f5f9;
+            line-height: 1.6;
+            padding-bottom: 30px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            perspective: 1200px; /* Globally enables 3D depth */
+            position: relative;
+        }
+        /* 🧊 FLOATING 3D BACKGROUND ELEMENTS */
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 45% 55% 70% 30% / 45% 45% 55% 55%;
+            filter: blur(80px);
+            z-index: -1;
+            pointer-events: none;
+            animation: float3D 12s infinite alternate ease-in-out;
+        }
+        body::before {
+            background: rgba(0, 82, 204, 0.15);
+            top: -50px;
+            left: -50px;
+        }
+        body::after {
+            background: rgba(212, 175, 55, 0.08);
+            bottom: 10%;
+            right: -50px;
+            animation-delay: -6s;
+        }
+        @keyframes float3D {
+            0% { transform: translateY(0) rotate(0deg) scale(1); }
+            100% { transform: translateY(40px) rotate(45deg) scale(1.1); }
+        }
+        /* 👑 PURE LUXURY LOGO MASTERBLOCK */
+        header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            background: #000000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+        .premium-black-canvas {
+            width: 100%;
+            background: linear-gradient(180deg, #0a0a0a 0%, #000000 100%);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 4px solid #d4af37;
+        }
+        .brand-logo-img {
+            max-width: 100%;
+            width: 320px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            filter: drop-shadow(0px 4px 15px rgba(212, 175, 55, 0.3));
+        }
+        /* 📱 HORIZONTAL SLIDER NAVIGATION */
+        .nav-links {
+            width: 100%;
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            white-space: nowrap;
+            padding: 15px 20px;
+            background: #111827;
+            border-bottom: 1px solid #1f2937;
+            -webkit-overflow-scrolling: touch;
+        }
+        .nav-links::-webkit-scrollbar { display: none; }
+        .nav-btn {
+            background: linear-gradient(135deg, #0052cc 0%, #003399 100%);
+            color: #ffffff;
+            padding: 0.75rem 1.4rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(0, 82, 204, 0.3);
+            transition: all 0.3s ease;
+        }
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 82, 204, 0.4);
+        }
+        /* 📦 GLASSMORPHISM 3D STRUCTURAL CONTAINERS */
+        .section-container {
+            padding: 25px 20px;
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            margin: 25px auto;
+            max-width: 650px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), 
+                        inset 0 1px 2px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transform: translateZ(0);
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease;
+        }
+        .section-container:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 3px rgba(255, 255, 255, 0.15);
+        }
+        .section-title {
+            color: #ffffff;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-left: 5px solid #d4af37;
+            padding-left: 12px;
+            font-weight: 800;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        /* 🔄 DYNAMIC 3D INTERACTIVE TILT & FLIP CONTAINER */
+        .card-perspective {
+            perspective: 2000px;
+            width: 340px;
+            height: 191px; /* Perfect 16:9 Business Card Size */
+            margin: 40px auto;
+            cursor: pointer;
+        }
+        .card-flip-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Jab click ho tab smooth flip ho */
+        .card-flip-container.flipped {
+            transform: rotateY(180deg) !important;
+        }
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            padding: 0;
+            background: none;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .card-front {
+            color: #ffffff;
+        }
+        .card-back {
+            color: #ffffff;
+            transform: rotateY(180deg);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        /* ⏱️ OPERATIONAL TIMINGS REGISTRY */
+        .timing-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: rgba(255,255,255,0.02);
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px dashed rgba(255,255,255,0.1);
+        }
+        .time-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        /* 🎨 SPECTRUM LUXURY PALETTES */
+        .palette-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .palette-block {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 14px;
+            border-radius: 12px;
+        }
+        .palette-title {
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin-bottom: 8px;
+        }
+        .strap-container {
+            display: flex;
+            height: 38px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .strap-segment { flex: 1; height: 100%; }
+        /* 📊 TABLES PRICING SYSTEM */
+        .price-table { width: 100%; border-collapse: collapse; }
+        .price-table tr { border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .price-table tr:last-child { border-bottom: none; }
+        .price-table td { padding: 14px 6px; font-size: 0.95rem; }
+        .p-name { font-weight: 600; color: #cbd5e1; }
+        .p-amt { font-weight: 700; color: #38bdf8; text-align: right; text-shadow: 0 0 10px rgba(56, 189, 248, 0.2); }
+        /* 🚚 SYSTEMATIC LOGISTICS ARCHITECTURE */
+        .matrix-zone-title {
+            font-size: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .matrix-sub-block {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transform: translateZ(5px);
+        }
+        .matrix-sub-block:last-child { margin-bottom: 0; }
+        .matrix-item-title {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #38bdf8;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .matrix-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 0.9rem;
+        }
+        /* 🌟 REVIEWS & OFFERS STYLING */
+        .review-card {
+            background: rgba(255,255,255,0.02);
+            border-left: 4px solid #d4af37;
+            padding: 15px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 12px;
+        }
+        .offer-box {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(217, 119, 6, 0.05) 100%);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        /* 🖼️ INTERACTIVE 3D PREVIEW ROOM */
+        .sample-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .tab-trigger {
+            background: #1f2937;
+            color: #94a3b8;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+        .tab-trigger.active {
+            background: #0052cc;
+            color: #ffffff;
+            border-color: #0043a4;
+            box-shadow: 0 0 15px rgba(0, 82, 204, 0.4);
+        }
+        .showcase-display {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 14px;
+            padding: 35px;
+            text-align: center;
+            position: relative;
+        }
+        .mesh-3d-scene {
+            perspective: 800px;
+            padding: 20px 0;
+        }
+        .mesh-3d-box {
+            width: 150px;
+            height: 95px;
+            background: linear-gradient(135deg, #d4af37 0%, #aa7c11 100%);
+            margin: 0 auto 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: -15px 20px 30px rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: #000000;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transform: rotateX(25deg) rotateY(-35deg);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: infiniteOrbit 8s infinite alternate ease-in-out;
+        }
+        @keyframes infiniteOrbit {
+            0% { transform: rotateX(20deg) rotateY(-30deg) translateZ(10px); }
+            100% { transform: rotateX(30deg) rotateY(-45deg) translateZ(25px); }
+        }
+        /* ✍️ LEAD CAPTURE SYSTEM */
+        .lead-form { display: flex; flex-direction: column; gap: 12px; }
+        .form-group { display: flex; flex-direction: column; gap: 4px; }
+        .form-group label { font-size: 0.85rem; font-weight: 700; color: #94a3b8; }
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 12px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; font-size: 0.9rem; background: #1f2937; color: #fff;
+        }
+        .submit-btn {
+            background: #ffffff; color: #000000; padding: 12px; border: none; border-radius: 8px;
+            font-weight: 700; font-size: 0.95rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        /* 🔒 SECURE BADGES & FOOTER */
+        .badge {
+            padding: 5px 12px; border-radius: 14px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+        }
+        .badge.ok { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
+        .badge.no { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .jewelry-footer-links {
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #64748b;
+            padding: 25px 10px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 35px;
+            letter-spacing: 0.5px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="premium-black-canvas">
+            <img src="https://i.postimg.cc/T3KrNLkX/14893-png.png" alt="The Cards Studio" class="brand-logo-img">
+        </div>
+        <div class="nav-links">
+            <button class="nav-btn" onclick="document.getElementById('about-hub').scrollIntoView({behavior: 'smooth'})">About</button>
+            <button class="nav-btn" onclick="document.getElementById('timing-hub').scrollIntoView({behavior: 'smooth'})">Timings</button>
+            <button class="nav-btn" onclick="document.getElementById('menu-hub').scrollIntoView({behavior: 'smooth'})">Design Rates</button>
+            <button class="nav-btn" onclick="document.getElementById('print-hub').scrollIntoView({behavior: 'smooth'})">Printing Cost</button>
+            <button class="nav-btn" onclick="document.getElementById('color-hub').scrollIntoView({behavior: 'smooth'})">Color Themes</button>
+            <button class="nav-btn" onclick="document.getElementById('logistics-hub').scrollIntoView({behavior: 'smooth'})">Logistics Matrix</button>
+            <button class="nav-btn" onclick="document.getElementById('offer-hub').scrollIntoView({behavior: 'smooth'})">Offers</button>
+            <button class="nav-btn" onclick="document.getElementById('samples-hub').scrollIntoView({behavior: 'smooth'})">3D Samples</button>
+            <button class="nav-btn" onclick="document.getElementById('review-hub').scrollIntoView({behavior: 'smooth'})">Reviews</button>
+            <button class="nav-btn" onclick="document.getElementById('brief-hub').scrollIntoView({behavior: 'smooth'})">Order Form</button>
+            <button class="nav-btn" onclick="document.getElementById('contact-hub').scrollIntoView({behavior: 'smooth'})">Contact Desk</button>
+        </div>
+    </header>
+
+    <!-- ================= PREMIUM FIXED 3D CARD SECTION ================= -->
+    <div class="card-perspective" id="card3DContainer">
+        <div class="card-flip-container" id="interactiveCard">
+            <!-- Front Card Image -->
+            <div class="card-face card-front">
+                <img src="https://i.postimg.cc/9zHVXzkX/D-20251222-133932-0000.png" alt="The Cards Studio Front" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            </div>
+            <!-- Back Card Image -->
+            <div class="card-face card-back">
+                <img src="https://i.postimg.cc/T1qgQ5nw/19-94793-46104-divyanshparmar429-gmail-com-1-1-lodhipura-gali-no-1-Indore-20251222-215922-0000.png" alt="The Cards Studio Back" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            </div>
+        </div>
+    </div>
+    <!-- ================================================================= -->
+
+    <div id="about-hub" class="section-container">
+        <div class="section-title">About Brand Studio</div>
+        <p style="color: #94a3b8; font-size: 0.95rem; text-align: justify;">
+            Welcome to <strong>The Cards Studio</strong>, founded by <strong>Divyansh</strong>. We engineer high-end corporate layouts, bespoke luxury invite assets, brand collateral typography, and top-tier vector designs planned strategically to construct powerful industry footprints.
+        </p>
+    </div>
+
+    <div id="timing-hub" class="section-container">
+        <div class="section-title">Operational Timing Windows</div>
+        <div class="timing-grid">
+            <div class="time-row">
+                <span style="color:#cbd5e1;">📅 Monday To Saturday</span>
+                <span style="color:#38bdf8; font-weight: bold;">Active Operations</span>
+            </div>
+            <div class="time-row">
+                <span style="color:#94a3b8; padding-left:15px; font-size:0.9rem;">📞 Call Timing Window</span>
+                <span style="color:#ffffff; font-size:0.9rem; font-weight: bold;">11:00 AM — 09:00 PM</span>
+            </div>
+            <div class="time-row" style="margin-top:5px; border-top:1px solid rgba(255,255,255,0.05); padding-top:5px;">
+                <span style="color:#64748b;">📅 Sunday Operations</span>
+                <span style="color:#f87171; font-weight: bold;">Closed Window</span>
+            </div>
+            <div class="time-row" style="margin-top:5px; border-top:1px solid rgba(255,255,255,0.05); padding-top:5px;">
+                <span style="color:#64748b;">🏢 Physical Outlet Store</span>
+                <span style="color:#94a3b8; font-size:0.85rem; font-style:italic;">Digital Workshop Only</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="menu-hub" class="section-container">
+        <div class="section-title">Project Design Rate Chart</div>
+        <table class="price-table">
+            <tr><td class="p-name">Logo Design Baseline</td><td class="p-amt">₹149</td></tr>
+            <tr><td class="p-name">Premium Logo Identity Suite</td><td class="p-amt">₹599</td></tr>
+            <tr><td class="p-name">Business Card Layout Architecture</td><td class="p-amt">₹199</td></tr>
+            <tr><td class="p-name">Bespoke Invitation Layout</td><td class="p-amt">₹399</td></tr>
+            <tr><td class="p-name">Flyer / Commercial Poster Design</td><td class="p-amt">₹349</td></tr>
+            <tr><td class="p-name">Custom Apparel T-Shirt Graphic</td><td class="p-amt">₹249</td></tr>
+            <tr><td class="p-name">Brand Packaging Sticker Design</td><td class="p-amt">₹149</td></tr>
+            <tr><td class="p-name">Photo Book Layout Grid (20-Page Sheet)</td><td class="p-amt">₹799</td></tr>
+            <tr><td class="p-name">Social Media Post Layout Grid</td><td class="p-amt">₹125</td></tr>
+        </table>
+    </div>
+
+    <div id="print-hub" class="section-container">
+        <div class="section-title">Bulk Printing Cost Sheet</div>
+        <table class="price-table">
+            <tr><td class="p-name">1000 Business Cards (300 GSM Premium Matte)</td><td class="p-amt">₹1799</td></tr>
+            <tr><td class="p-name">2000 Corporate Flyers (130 GSM Single-Side Proof)</td><td class="p-amt">₹1999</td></tr>
+            <tr><td class="p-name">Glossy A4 Full Colour Proof Copy</td><td class="p-amt">₹59 <span style="font-size:0.75rem; color:#94a3b8;">/ page</span></td></tr>
+            <tr><td class="p-name">Bulk Packaging Sticker Roll (100-Unit Run)</td><td class="p-amt">₹349 <span style="font-size:0.75rem; color:#94a3b8;">onwards</span></td></tr>
+            <tr><td class="p-name">Textile Merchandise T-Shirt Print (Single-Side)</td><td class="p-amt">₹499 <span style="font-size:0.75rem; color:#94a3b8;">/ piece</span></td></tr>
+        </table>
+    </div>
+
+    <div id="color-hub" class="section-container">
+        <div class="section-title">Best & Attractive Color Combinations</div>
+        <div class="palette-group">
+            <div class="palette-block">
+                <div class="palette-title">👑 Luxury Royal Theme Palette</div>
+                <div class="strap-container">
+                    <div class="strap-segment" style="background:#0a0a0a;"></div>
+                    <div class="strap-segment" style="background:#1a1a1a;"></div>
+                    <div class="strap-segment" style="background:#d4af37;"></div>
+                    <div class="strap-segment" style="background:#aa7c11;"></div>
+                </div>
+            </div>
+            <div class="palette-block">
+                <div class="palette-title">💙 Loyalty Corporate Blueprint Theme</div>
+                <div class="strap-container">
+                    <div class="strap-segment" style="background:#002266;"></div>
+                    <div class="strap-segment" style="background:#0052cc;"></div>
+                    <div class="strap-segment" style="background:#ffffff;"></div>
+                    <div class="strap-segment" style="background:#f4f7fa;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="logistics-hub" class="section-container">
+        <div class="section-title">Logistics Delivery Matrix</div>
+        <div class="matrix-zone-title" style="color: #38bdf8;">📍 Indore Logistics Matrix</div>
+        <div style="background: rgba(255,255,255,0.02); padding: 12px; border-radius: 14px; margin-bottom: 25px; border: 1px solid rgba(255,255,255,0.03);">
+            <div class="matrix-sub-block">
+                <div class="matrix-item-title">📦 Printed or Physical Parcel</div>
+                <div class="matrix-row"><span class="p-name">Packaging Charges</span><span style="font-weight:700; color:#fff;">₹100 per kg package</span></div>
+                <div class="matrix-row"><span class="p-name">Delivery Charges</span><span style="font-weight:700; color:#fff;">₹25 per kilometre (100 kg package)</span></div>
+                <div class="matrix-row"><span class="p-name">Delivery Time</span><span style="font-weight:700; color:#38bdf8;">24-35 hours</span></div>
+            </div>
+            <div class="matrix-sub-block">
+                <div class="matrix-item-title" style="color:#94a3b8;">📄 PDF Design</div>
+                <div class="matrix-row"><span class="p-name">Design Category</span><span style="font-weight:600; color:#64748b;">Non printed or non physical only pdf design</span></div>
+                <div class="matrix-row"><span class="p-name">Delivery Charges</span><span style="font-weight:700; color:#fff;">₹20 rupees 5 gb pdf</span></div>
+                <div class="matrix-row"><span class="p-name">Delivery Time</span><span style="font-weight:700; color:#38bdf8;">20-30 hours</span></div>
+            </div>
+        </div>
+        <div class="matrix-zone-title" style="color: #a7f3d0;">🌐 Another City Logistics Matrix</div>
+        <div style="background: rgba(255,255,255,0.02); padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.03);">
+            <div class="matrix-sub-block">
+                <div class="matrix-item-title">📦 Printed or Physical Parcel</div>
+                <div class="matrix-row"><span class="p-name">Packaging Charges</span><span style="font-weight:700; color:#fff;">₹100 per kg package</span></div>
+                <div class="matrix-row"><span class="p-name">Delivery Charges</span><span style="font-weight:700; color:#fff;">₹500 to another city (100 kg package)</span></div>
+                <div class="matrix-row"><span class="p-name">Delivery Time</span><span style="font-weight:700; color:#a7f3d0;">6-7 days's</span></div>
+            </div>
+            <div class="matrix-sub-block">
+                <div class="matrix-item-title" style="color:#94a3b8;">📄 PDF Design</div>
+                <div class="matrix-row"><span class="p-name">Design Category</span><span style="font-weight:600; color:#64748b;">Non printed or non physical only pdf design</span></div>
+                <div class="matrix-row"><span class="p-name">Delivery Charges</span><span style="font-weight:700; color:#fff;">₹20 rupees 5 gb pdf</span></div>
+                <div class="matrix-row"><span class="p-name">Delivery Time</span><span style="font-weight:700; color:#a7f3d0;">20-30 hours</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="offer-hub" class="section-container">
+        <div class="section-title">Latest & Upcoming Offers</div>
+        <div class="offer-box">
+            <span style="background:#f59e0b; color:#fff; font-size:0.7rem; font-weight:800; padding:2px 6px; border-radius:4px; text-transform:uppercase;">🔥 Active Offer</span>
+            <p style="font-size:1rem; font-weight:700; color:#fbbf24; margin-top:5px;">First Order Launch Bonanza!</p>
+            <p style="font-size:0.85rem; color:#cbd5e1;">Get a flat 10% cash deduction on your first premium corporate logo suite blueprint creation.</p>
+        </div>
+        <div class="offer-box" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(20, 83, 45, 0.05) 100%); border-color: rgba(34, 197, 94, 0.2);">
+            <span style="background:#22c55e; color:#fff; font-size:0.7rem; font-weight:800; padding:2px 6px; border-radius:4px; text-transform:uppercase;">📅 Upcoming Deal</span>
+            <p style="font-size:1rem; font-weight:700; color:#4ade80; margin-top:5px;">Festival Bulk Print Discount Matrix</p>
+            <p style="font-size:0.85rem; color:#cbd5e1;">Order 2000+ business cards or flyers batch together and lock in free packaging cargo dispatch.</p>
+        </div>
+    </div>
+
+    <div id="samples-hub" class="section-container">
+        <div class="section-title">3D Interactive Samples Room</div>
+        <div class="sample-tabs">
+            <button class="tab-trigger active" id="tab-card" onclick="switchSampleDisplay('card', 'Business Card', '#d4af37', '#aa7c11')">Business Cards</button>
+            <button class="tab-trigger" id="tab-invite" onclick="switchSampleDisplay('invite', 'Invitation Card', '#0052cc', '#002266')">Invitations Layout</button>
+            <button class="tab-trigger" id="tab-flyer" onclick="switchSampleDisplay('flyer', 'Flyer Suite', '#ef4444', '#991b1b')">Flyers Suite</button>
+        </div>
+        <div class="showcase-display">
+            <div class="mesh-3d-scene">
+                <div class="mesh-3d-box" id="dynamicSampleBox">Business Card</div>
+            </div>
+            <p style="font-size:0.85rem; font-weight:700; color:#94a3b8;" id="dynamicSampleText">Bespoke Isometric Showcase Framework</p>
+        </div>
+    </div>
+
+    <div id="review-hub" class="section-container">
+        <div class="section-title">Client Feedback & Reviews</div>
+        <div class="review-card">
+            <p style="font-size:0.95rem; font-weight:700; color:#fff;">⭐⭐⭐⭐⭐ "Superb Premium Logo Design"</p>
+            <p style="font-size:0.85rem; color:#94a3b8; font-style:italic; margin-top:3px;">"Logo identity design bohot clean banakar diya. Cash payment layout process is seamless."</p>
+            <span style="font-size:0.75rem; color:#64748b; display:block; margin-top:5px; font-weight:700;">— Indore Local Business Client</span>
+        </div>
+        <div class="review-card">
+            <p style="font-size:0.95rem; font-weight:700; color:#fff;">⭐⭐⭐⭐⭐ "Great Card Material & Prints"</p>
+            <p style="font-size:0.85rem; color:#94a3b8; font-style:italic; margin-top:3px;">"300 GSM business cards matte finishing look is premium. Delivery details timeline matching correctly."</p>
+            <span style="font-size:0.75rem; color:#64748b; display:block; margin-top:5px; font-weight:700;">— Corporate Client</span>
+        </div>
+    </div>
+
+    <div id="brief-hub" class="section-container">
+        <div class="section-title">Client Briefing Engine (Order Details)</div>
+        <form class="lead-form" id="whatsappForm">
+            <div class="form-group"><label>Client Enterprise Name</label><input type="text" id="clientName" placeholder="Enter name" required></div>
+            <div class="form-group"><label>Active Contact Line</label><input type="tel" id="clientPhone" placeholder="WhatsApp Number" required></div>
+            <div class="form-group">
+                <label>Target Delivery Matrix Channel</label>
+                <select id="deliveryChannel" required>
+                    <option value="">-- Choose Logistics Channel --</option>
+                    <option value="Indore Base (Physical Parcel Batch)">Indore Base (Physical Parcel Batch)</option>
+                    <option value="Another City Base (Physical Parcel Batch)">Another City Base (Physical Parcel Batch)</option>
+                    <option value="Digital PDF File Processing Only">Digital PDF File Processing Only</option>
+                </select>
+            </div>
+            <button type="submit" class="submit-btn">Lock In Requirements</button>
+                    <!-- 📸 INSTAGRAM BUTTON -->
+        <a href="https://www.instagram.com/thecardsstudio.in" target="_blank" style="display: block; width: 100%; padding: 14px; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: white; text-align: center; text-decoration: none; font-weight: bold; border-radius: 8px; margin-top: 12px; box-sizing: border-box; font-family: sans-serif; box-shadow: 0 4px 15px rgba(220, 39, 67, 0.3);">
+            Visit Instagram Page 📸
+        </a>
+        </form>
+    </div>
+
+    <div id="contact-hub" class="section-container" style="background: rgba(10, 25, 60, 0.8); border: 1px solid rgba(56, 189, 248, 0.2);">
+        <div class="section-title" style="color:#ffffff; border-left-color:#38bdf8;">Central Service Desk</div>
+        <div style="display:flex; flex-direction:column; gap:12px; font-size:0.95rem;">
+            <div><span style="font-size:0.75rem; color:#94a3b8; display:block; text-transform:uppercase;">📞 Call / WhatsApp Channel</span><span style="font-weight:700; color:#38bdf8; font-size:1.1rem;">9479346104</span></div>
+            <div><span style="font-size:0.75rem; color:#94a3b8; display:block; text-transform:uppercase;">📍 Processing Terminal Point</span><span style="color: #cbd5e1;">1/1 Lodhipura Gali No.1, Indore, MP 452002</span></div>
+            <div><span style="font-size:0.75rem; color:#94a3b8; display:block; text-transform:uppercase;">📸 Digital Profile Terminal</span><span style="color: #cbd5e1;">@thecardsstudio.in</span></div>
+        </div>
+        <div style="margin-top:20px; padding-top:15px; border-top:1px solid rgba(255,255,255,0.05);">
+            <div style="display:flex; gap:8px;">
+                <span class="badge ok">✅ Offline Cash Accepted</span>
+                <span class="badge no">❌ Online Payments Closed</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="jewelry-footer-links">
+        BUSINESS CARDS &nbsp;|&nbsp; LUXURY INVITATIONS &nbsp;|&nbsp; WEDDING CARDS &nbsp;|&nbsp; CORPORATE LOGOS &nbsp;|&nbsp; PREMIUM FLYERS
+        <p style="margin-top:15px; color:#475569; font-weight:500; font-size:0.75rem;">© 2026 The Cards Studio. All Rights Reserved.</p>
+    </div>
+
+    <script>
+        const cardPerspectiveContainer = document.getElementById('card3DContainer');
+        const flipContainer = document.getElementById('interactiveCard');
+        let isFlipped = false;
+        
+        // Toggle Flip Engine State
+        flipContainer.addEventListener('click', () => {
+            isFlipped = !isFlipped;
+            flipContainer.classList.toggle('flipped');
+            if(isFlipped) {
+                flipContainer.style.transform = `rotateY(180deg)`;
+            } else {
+                flipContainer.style.transform = `rotateY(0deg)`;
+            }
+        });
+        
+        // 3D Matrix Track Tilt Engine Functionality
+        cardPerspectiveContainer.addEventListener('mousemove', (e) => {
+            if (isFlipped) return; 
+            const rect = cardPerspectiveContainer.getBoundingClientRect();
+            const x = e.clientX - rect.left; 
+            const y = e.clientY - rect.top; 
+            
+            const calcX = -(y - (rect.height / 2)) / 8;
+            const calcY = (x - (rect.width / 2)) / 8;
+            
+            flipContainer.style.transform = `rotateX(${calcX}deg) rotateY(${calcY}deg)`;
+        });
+        cardPerspectiveContainer.addEventListener('mouseleave', () => {
+            if (isFlipped) return;
+            flipContainer.style.transform = `rotateX(0deg) rotateY(0deg)`;
+        });
+        
+        // Touch Interaction Support for Mobile 3D Track
+        cardPerspectiveContainer.addEventListener('touchmove', (e) => {
+            if (isFlipped) return;
+            const t = e.touches[0];
+            const rect = cardPerspectiveContainer.getBoundingClientRect();
+            const x = t.clientX - rect.left;
+            const y = t.clientY - rect.top;
+            
+            const calcX = -(y - (rect.height / 2)) / 10;
+            const calcY = (x - (rect.width / 2)) / 10;
+            
+            flipContainer.style.transform = `rotateX(${calcX}deg) rotateY(${calcY}deg)`;
+        });
+        cardPerspectiveContainer.addEventListener('touchend', () => {
+            if (isFlipped) return;
+            flipContainer.style.transform = `rotateX(0deg) rotateY(0deg)`;
+        });
+
+        // 🚀 WHATSAPP FORM INTEGRATION LOGIC (UNIVERSAL FIX)
+        const whatsappForm = document.getElementById('whatsappForm');
+        if (whatsappForm) {
+            whatsappForm.addEventListener('submit', (e) => {
+                e.preventDefault(); 
+                
+                const name = document.getElementById('clientName').value;
+                const phone = document.getElementById('clientPhone').value;
+                const channel = document.getElementById('deliveryChannel').value;
+                
+                // Message structure formatted perfectly
+                const rawText = `*🔥 New Order Briefing - The Cards Studio*\n\n` +
+                                `*👤 Client Name:* ${name}\n` +
+                                `*📞 Contact Line:* ${phone}\n` +
+                                `*📍 Delivery Channel:* ${channel}\n\n` +
+                                `_Kindly process this requirements blueprint._`;
+                
+                const whatsappNumber = "919479346104"; 
+                const encodedText = encodeURIComponent(rawText);
+                
+                // Universal URL Fix (Works everywhere)
+                const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedText}`;
+                
+                window.open(whatsappURL, '_blank');
+            });
+        }
+
+        // Dynamic 3D Room Switcher Engine
+        function switchSampleDisplay(tabId, assetLabel, color1, color2) {
+            const sampleBox = document.getElementById('dynamicSampleBox');
+            if (sampleBox) {
+                sampleBox.innerText = assetLabel;
+                sampleBox.style.background = `linear-gradient(135deg, ${color1} 0%, ${color2} 100%)`;
+                if (tabId === 'card') sampleBox.style.color = '#000000';
+                else sampleBox.style.color = '#ffffff';
+            }
+            
+            const txtEl = document.getElementById('dynamicSampleText');
+            if (txtEl) {
+                txtEl.innerText = 'Premium Dynamic 3D ' + assetLabel + ' Model Matrix Active';
+            }
+            
+            const allTriggers = document.querySelectorAll('.tab-trigger');
+            allTriggers.forEach(btn => btn.classList.remove('active'));
+            
+            const activeBtn = document.getElementById('tab-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
